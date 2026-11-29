@@ -1,1 +1,9 @@
 amazon_reviews_us_Beauty_v1_00.tsv
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.tsv
+*.tsv.gz
+outputs/

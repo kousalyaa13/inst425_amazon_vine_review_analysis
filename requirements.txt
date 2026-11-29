@@ -1,0 +1,8 @@
+pandas>=2.2,<3
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+nltk>=3.9,<4
+beautifulsoup4>=4.12,<5
+jupyter>=1.0
+ipykernel>=6
