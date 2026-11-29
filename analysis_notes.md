@@ -51,7 +51,23 @@ Vine reviews had higher mean VADER scores within every star-rating category, inc
 
 The raw mixed-sentiment difference shrinks or reverses when comparing similar sentence counts. This is an important finding: longer reviews naturally have more opportunities to express both positive and negative opinions. Across 810 products represented by both sampled groups, the mean within-product difference was +0.327, without adjusting for length.
 
-The 100-review manual sentiment audit was generated but not labeled. Human validation metrics are therefore not yet available.
+### Manual VADER Evaluation
+
+A human reviewer labeled 100 sampled reviews for mixed product feedback and compared the labels with VADER predictions.
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 0.610 |
+| Precision | 0.529 |
+| Recall | 0.643 |
+| F1-score | 0.581 |
+
+| Human label | Predicted not mixed | Predicted mixed |
+|---|---:|---:|
+| Not mixed | 34 | 24 |
+| Mixed | 15 | 27 |
+
+VADER correctly classified 61 reviews, with 24 false positives and 15 false negatives. It predicted 51 reviews as mixed, compared with 42 human-labeled mixed reviews. Accuracy was only three percentage points above the 58% majority-class accuracy in this audit. The results indicate limited reliability for detecting mixed feedback; contextual language about preexisting problems, other products or indirect criticism may contribute to errors. The audit used one human labeling process, and inter-annotator agreement and group-specific accuracy were not measured. Human judgments about product feedback may also differ from VADER's sentence-level definition. The observed group differences should therefore be described as VADER-estimated patterns rather than definitive evidence of balanced feedback. This audit does not independently validate the overall compound scores.
 
 ## 4. Language Analysis
 
@@ -70,7 +86,7 @@ TF-IDF highlights words such as hair, skin, use, scent and brush in Vine reviews
 
 Vine reviews mention more categories per review (1.297 vs. 0.622), but fewer dictionary mentions per 100 words (1.685 vs. 2.284). Thus, Vine reviews cover a wider range of features without necessarily being more information-dense.
 
-The eight NMF topics include provisional themes related to skincare, haircare, general praise, shaving, oral care and product performance. Vine has higher mean topic weights for skincare (0.246 vs. 0.205) and haircare (0.234 vs. 0.185); non-Vine has higher weights for general praise topics. Topic labels are tentative pending inspection of representative reviews.
+The eight NMF topics include provisional themes related to skincare, haircare, general praise, shaving, oral care and product performance. Vine has higher mean topic weights for skincare (0.246 vs. 0.205) and haircare (0.234 vs. 0.185); non-Vine has higher weights for general praise topics. Representative topic examples were manually reviewed and the proposed topic labels were judged appropriate: skincare, haircare, product value, general positive feedback, shaving and grooming, oral care, product enthusiasm, and product performance. These remain qualitative interpretations of the modeled topics.
 
 ## 5. Text Classification
 
@@ -93,12 +109,11 @@ Important non-Vine features include bought, purchased, bzzagent and influenster.
 
 The main result is not that incentivized reviews are inherently better or worse. Vine reviews are longer, cover more product aspects per review, and show more raw mixed sentiment. Length adjustment substantially changes the interpretation of mixed sentiment and detail density. Text classification shows distinguishable language patterns, but does not establish honesty, bias or undisclosed incentivization.
 
-Limitations include reviewer selection, review timing, historical Beauty-only data, non-Vine incentives, imperfect disclosure redaction, residual length differences, and limitations of automated sentiment and keyword measures. All findings are observational.
+Limitations include reviewer selection, review timing, historical Beauty-only data, non-Vine incentives, imperfect disclosure redaction, residual length differences, and limitations of automated sentiment and keyword measures. The manual VADER audit yielded 61% accuracy and 0.581 F1, so sentiment findings require particular caution. All findings are observational.
 
 ## Remaining work
 
-- Complete the blinded 100-review sentiment audit and report agreement with VADER.
-- Review representative topic examples and classifier errors locally.
+- Review and summarize classifier errors locally.
 - Consider a sensitivity analysis removing remaining incentive/program and brand terms.
 - Integrate verified figures and results into the paper and presentation.
 
