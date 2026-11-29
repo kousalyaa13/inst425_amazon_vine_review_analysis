@@ -2,33 +2,44 @@
 
 INST425: AI for Text Analysis | University of Maryland
 
-## Research questions
-1. Do Vine and non-Vine Beauty reviews differ in ratings and length?
-2. Do they differ in sentiment balance and product-specific language?
-3. Can text classify Vine participation on unseen products beyond length and rating?
+This project compares ratings, sentiment, language and product feedback in Amazon Vine and non-Vine Beauty reviews.
 
-## Data
-Download the [Amazon US Customer Reviews – Beauty TSV](https://www.kaggle.com/datasets/cynthiarempel/amazon-us-customer-reviews-dataset/data?select=amazon_reviews_us_Beauty_v1_00.tsv). Place `amazon_reviews_us_Beauty_v1_00.tsv` or its gzipped version in the repository root. Do not commit the raw file.
+## Dataset
 
-Previously reported EDA: 5,061,313 non-Vine and 33,213 Vine reviews; 37 missing labels. The product-overlap cohort with at least five reviews per group contains 1,003 products and 175,310 reviews before cleaning. Vine reviews averaged 4.02 stars and 849 characters; non-Vine averaged 4.19 stars and 249 characters.
+[Amazon US Customer Reviews – Beauty](https://www.kaggle.com/datasets/cynthiarempel/amazon-us-customer-reviews-dataset/data?select=amazon_reviews_us_Beauty_v1_00.tsv)
 
-## Run locally
-```bash
-python -m pip install -r requirements.txt
-jupyter lab
-```
+The original dataset contains over 5 million reviews. After selecting products with at least five reviews from each group and cleaning the text, our analysis includes **173,309 reviews across 1,003 products**.
 
-Run notebooks in order (01–05), from the repository root or notebooks directory. Notebook 01 can generate the first three figures from the existing EDA statistics before requiring the TSV. Subsequent cells require the raw dataset. All generated CSVs and 300-dpi PNG/SVG figures are saved locally to outputs/. Review text and local audit files should not be published. The original Python EDA scripts are retained.
+## Findings
+
+- Vine reviews have a lower average star rating (4.02 vs. 4.19) in the full dataset.
+- In the cleaned cohort, Vine reviews average 838 characters compared with 330 for non-Vine.
+- Mixed sentiment occurs in 62.4% of sampled Vine reviews and 32.9% of non-Vine reviews, but the difference largely disappears or reverses in comparable sentence-count bands.
+- Vine reviews mention more product aspects per review, but fewer aspect keywords per 100 words.
+- TF-IDF and Logistic Regression achieve a Vine-class F1 of 0.697 on the natural held-out cohort and 0.747 in the matched experiment.
+
+See [analysis notes](analysis_notes.md) for detailed results and limitations.
+
+## Notebooks
 
 | Notebook | Analysis |
 |---|---|
-| 01 | EDA, product cohort, rating and length plots |
-| 02 | Cleaning, disclosure redaction, cohort validation |
-| 03 | VADER sentiment and sentence-level mixed sentiment |
-| 04 | TF-IDF, bigrams, aspect coverage, NMF themes |
-| 05 | Grouped train/test split, baselines, classification and errors |
+| [01](notebooks/01_exploratory_data_analysis.ipynb) | Exploratory data analysis |
+| [02](notebooks/02_data_preprocessing.ipynb) | Data preprocessing |
+| [03](notebooks/03_sentiment_analysis.ipynb) | VADER sentiment analysis |
+| [04](notebooks/04_language_analysis.ipynb) | TF-IDF, product features and topic modeling |
+| [05](notebooks/05_text_classification.ipynb) | Logistic Regression and evaluation |
+
+## Run the project
+
+Use Python 3.12. Download the Beauty TSV (or TSV.GZ) into the repository root, install dependencies, and run notebooks 01–05 in order.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Generated data and PNG figures are saved in `outputs/` and `outputs/figures/`, respectively. These files remain local; the executed notebooks include the figures and output tables. Do not commit the raw dataset or review-level audit files.
 
 ## Status
-Existing EDA statistics are confirmed from the team's earlier runs. The new notebook code must be executed against the local TSV; new NLP metrics have not yet been measured. The results are observational and do not establish that Vine participation causes differences. Non-Vine labels do not rule out other incentives.
 
-See [analysis notes](analysis_notes.md) for interpretation and reporting guidance.
+All five notebooks have been executed. Manual sentiment validation and qualitative error review remain to be completed. Results describe associations, not causal effects of receiving free products.
