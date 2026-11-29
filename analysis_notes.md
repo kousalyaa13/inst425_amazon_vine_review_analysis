@@ -111,11 +111,12 @@ The main result is not that incentivized reviews are inherently better or worse.
 
 Limitations include reviewer selection, review timing, historical Beauty-only data, non-Vine incentives, imperfect disclosure redaction, residual length differences, and limitations of automated sentiment and keyword measures. The manual VADER audit yielded 61% accuracy and 0.581 F1, so sentiment findings require particular caution. All findings are observational.
 
-## Remaining work
+## Future Research
 
-- Review and summarize classifier errors locally.
-- Consider a sensitivity analysis removing remaining incentive/program and brand terms.
-- Integrate verified figures and results into the paper and presentation.
+- Conduct a qualitative classification error analysis by examining false positives and false negatives. A local sample of 100 misclassified reviews is available for future review, but has not been manually categorized. This could help identify recurring patterns involving review length, generic feedback, product-specific language, and remaining incentive disclosures.
+- Conduct a sensitivity analysis removing remaining incentive-program and brand terms to assess how much these clues contribute to classification performance.
+
+The current computational analysis, manual sentiment evaluation, and topic interpretation are complete.
 
 ## References
 
