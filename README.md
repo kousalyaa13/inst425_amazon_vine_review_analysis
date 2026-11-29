@@ -38,7 +38,16 @@ Use Python 3.12. Download the Beauty TSV (or TSV.GZ) into the repository root, i
 python -m pip install -r requirements.txt
 ```
 
-Generated data and PNG figures are saved in `outputs/` and `outputs/figures/`, respectively. These files remain local; the executed notebooks include the figures and output tables. Do not commit the raw dataset or review-level audit files.
+Generated data and PNG figures are saved in `outputs/` and `outputs/figures/`, respectively. These files remain local; the executed notebooks include the main figures and output tables. Do not commit the raw dataset or review-level audit files.
+
+## Main Figures
+
+- `01_rating_distribution.png`: full-dataset rating distribution.
+- `06_mixed_by_length.png`: mixed sentiment by sentence count.
+- `08_aspect_coverage.png`: product-feature mentions in the matched sample.
+- `10_classifier_comparison.png`: Vine-class F1 across the three models.
+
+Additional results, including sentiment evaluation, topic weights, distinctive terms and classification coefficients, are reported in tables instead of separate plots.
 
 ## Status
 
