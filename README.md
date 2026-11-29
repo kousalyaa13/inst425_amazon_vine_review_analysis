@@ -42,4 +42,9 @@ Generated data and PNG figures are saved in `outputs/` and `outputs/figures/`, r
 
 ## Status
 
-All five notebooks have been executed. Manual sentiment validation and qualitative error review remain to be completed. Results describe associations, not causal effects of receiving free products.
+All five notebooks have been executed, including the 100-review manual VADER evaluation (61% accuracy and 0.581 F1). Representative topic examples have also been reviewed. Results describe associations, not causal effects of receiving free products.
+
+## Future Research
+
+- Manually examine false positives and false negatives to identify recurring classification error patterns. A sample of 100 misclassified reviews was exported locally, but has not been manually evaluated.
+- Test whether removing remaining incentive-program and brand references changes classification performance.
