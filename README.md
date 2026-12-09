@@ -1,6 +1,6 @@
 # Amazon Vine Review Analysis
 
-INST425: AI for Text Analysis | University of Maryland
+INST425: AI for Text Analysis
 
 This project compares ratings, sentiment, language and product feedback in Amazon Vine and non-Vine Beauty reviews.
 
@@ -51,7 +51,7 @@ Additional results, including sentiment evaluation, topic weights, distinctive t
 
 ## Status
 
-All five notebooks have been executed, including the 100-review manual VADER evaluation (61% accuracy and 0.581 F1). Representative topic examples have also been reviewed. Results describe associations, not causal effects of receiving free products.
+All five notebooks have been executed, including the 100-review manual VADER evaluation (61% accuracy and 0.581 F1). Results describe associations, not causal effects of receiving free products.
 
 ## Future Research
 
