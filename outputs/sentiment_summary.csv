@@ -1,0 +1,3 @@
+vine,reviews,mean_sentiment,mixed_share,mean_sentences
+N,10000,0.53090329,0.3291,4.4801
+Y,10000,0.73940767,0.624,9.3001
