@@ -7,3 +7,5 @@ __pycache__/
 *.tsv
 *.tsv.gz
 .venv312/
+
+outputs/*.csv.gz
