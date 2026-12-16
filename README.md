@@ -22,7 +22,7 @@ The original dataset contains over 5 million reviews. After selecting products w
 | Feature keywords per 100 words | 1.69 | 2.28 |
  
 - **Length explains much of the mixed-sentiment gap.** Among reviews with four to five sentences, the rates are nearly identical (42.8% vs. 42.5%). Among reviews with two to three sentences, Vine reviews are still more likely to be mixed (25.4% vs. 18.4%).
-- **Language helps predict Vine status.** The text model reaches an F1 of 0.697, compared with 0.514 using only length and rating. When reviews are matched on product, rating and length, the scores are 0.747 and 0.488.
+- **Language helps predict Vine status.** The text model reaches an F1 of 0.698, compared with 0.514 using only length and rating. When reviews are matched on product, rating and length, the scores are 0.747 and 0.488.
 - **VADER has limited accuracy here.** Against 100 hand-labeled reviews, its mixed-sentiment labels were 61% accurate (F1 of 0.581).
  
 ## Limitations
