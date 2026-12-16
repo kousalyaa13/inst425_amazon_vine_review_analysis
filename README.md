@@ -1,6 +1,3 @@
-
-Vine README
- · MD
 # Amazon Vine Review Analysis
  
 INST425: AI for Text Analysis  
